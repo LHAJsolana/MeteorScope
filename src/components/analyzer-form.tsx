@@ -27,19 +27,19 @@ export function AnalyzerForm() {
   }
 
   return (
-    <form onSubmit={submit} className="rounded-lg border border-[var(--line)] bg-[var(--panel)] p-4">
-      <label htmlFor="analyzer" className="mb-2 block text-sm text-[var(--muted)]">
+    <form onSubmit={submit} className="rounded-lg border border-[var(--line)] bg-black/25 p-4">
+      <label htmlFor="analyzer" className="mb-2 block text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
         Universal analyzer
       </label>
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="grid gap-3">
         <input
           id="analyzer"
           value={input}
           onChange={(event) => setInput(event.target.value)}
           placeholder="Wallet, position, pool or transaction signature"
-          className="focus-ring min-h-12 flex-1 rounded-md border border-[var(--line)] bg-black/30 px-3 text-sm"
+          className="focus-ring min-h-12 w-full rounded-md border border-[var(--line)] bg-[#070b12] px-3 text-sm text-slate-100 placeholder:text-slate-600"
         />
-        <button className="focus-ring rounded-md bg-[var(--accent)] px-5 py-3 font-semibold text-slate-950" disabled={loading}>
+        <button className="focus-ring rounded-md bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-950/40" disabled={loading}>
           {loading ? "Analyzing" : "Analyze"}
         </button>
       </div>
