@@ -1,0 +1,41 @@
+{
+  "verificationDate": "2026-07-22",
+  "cluster": "mainnet-beta",
+  "cases": [
+    {
+      "kind": "wallet",
+      "value": "5e2qRc1DNEXmyxP8qwPwJhRWjef7usLyi7v5xjqLr5G7",
+      "source": "Public wallet discovered during smoke testing from public web reference, then verified through Meteora SDK",
+      "expectedClassification": "wallet with 12 positions",
+      "asserts": ["wallet analysis returns ok", "totalPositionCount >= 2"]
+    },
+    {
+      "kind": "position",
+      "value": "2UyHePeaQNunut6AGWtfQMJevT2F9V9ooGh1FUKi7bSu",
+      "source": "Returned by SDK wallet-position query",
+      "expectedClassification": "DLMM position",
+      "asserts": ["owner matches wallet", "range lower=321 upper=389"]
+    },
+    {
+      "kind": "pool",
+      "value": "ARwi1S4DaiTG5DX7S4M4ZsrXqpMD1MrTmbu9ue2tpmEq",
+      "source": "Official Meteora Data API documentation example",
+      "expectedClassification": "DLMM pool",
+      "asserts": ["pool analysis returns token mints", "active bin is available"]
+    },
+    {
+      "kind": "failed_transaction",
+      "value": "5TMy9ewRbKK1Chca5vEqVxRfXDCqgN9QTogNdRYSeWjffsrJaLx37g5sdEJQcjG4PQ2dXuKDLQLoH969pkovc5WU",
+      "source": "Recent signature for DLMM program from public RPC getSignaturesForAddress",
+      "expectedClassification": "failed Meteora transaction with InvalidInput",
+      "asserts": ["status failed", "meteoraInteraction detected", "finding InvalidInput"]
+    },
+    {
+      "kind": "successful_transaction",
+      "value": "3eZdzhBXUBM1qyzyjXZXAv6Pyq2JiQ9LkeFJjgo1989gfKvB7FykrrEgFmFjCDuuNwpXR7Dg3qzNnVDCbkktJcCa",
+      "source": "Recent successful signature for DLMM program from public RPC getSignaturesForAddress",
+      "expectedClassification": "successful Meteora transaction",
+      "asserts": ["status succeeded", "meteoraInteraction detected"]
+    }
+  ]
+}

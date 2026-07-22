@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="MeteorScope public beta homepage screenshot">
+  <rect width="1200" height="720" fill="#07100f"/>
+  <rect x="80" y="64" width="1040" height="592" rx="10" fill="#0d1b19" stroke="#25423c"/>
+  <text x="120" y="126" fill="#5eead4" font-family="Arial" font-size="28" font-weight="700">MeteorScope</text>
+  <text x="120" y="214" fill="#e8f4ef" font-family="Arial" font-size="54" font-weight="700">Understand your Meteora liquidity.</text>
+  <text x="120" y="278" fill="#e8f4ef" font-family="Arial" font-size="54" font-weight="700">Diagnose what failed.</text>
+  <text x="120" y="336" fill="#8fa7a0" font-family="Arial" font-size="24">Public Beta - read-only DLMM analysis with real report links.</text>
+  <rect x="120" y="390" width="690" height="74" rx="8" fill="#07100f" stroke="#25423c"/>
+  <text x="150" y="436" fill="#8fa7a0" font-family="Arial" font-size="22">Wallet, position, pool or transaction signature</text>
+  <rect x="830" y="390" width="170" height="74" rx="8" fill="#5eead4"/>
+  <text x="870" y="436" fill="#07100f" font-family="Arial" font-size="22" font-weight="700">Analyze</text>
+  <rect x="120" y="510" width="220" height="74" rx="8" fill="#102522" stroke="#25423c"/>
+  <text x="145" y="555" fill="#e8f4ef" font-family="Arial" font-size="20">Wallet example</text>
+  <rect x="370" y="510" width="220" height="74" rx="8" fill="#102522" stroke="#25423c"/>
+  <text x="395" y="555" fill="#e8f4ef" font-family="Arial" font-size="20">Position example</text>
+  <rect x="620" y="510" width="220" height="74" rx="8" fill="#102522" stroke="#25423c"/>
+  <text x="645" y="555" fill="#e8f4ef" font-family="Arial" font-size="20">Pool example</text>
+  <rect x="870" y="510" width="220" height="74" rx="8" fill="#102522" stroke="#25423c"/>
+  <text x="895" y="555" fill="#e8f4ef" font-family="Arial" font-size="20">Failed tx example</text>
+</svg>
