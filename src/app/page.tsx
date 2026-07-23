@@ -17,10 +17,10 @@ export default function Home() {
 
   return (
     <main>
-      <section className="px-4 py-6 lg:px-7">
+      <section className="px-3 py-6 sm:px-4 lg:px-7">
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1.3fr)_360px]">
           <Panel title="Command Center">
-            <div className="grid gap-5 lg:grid-cols-[1fr_330px]">
+            <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(360px,420px)]">
               <div>
                 <div className="flex flex-wrap gap-2">
                   <Badge>Public Beta</Badge>
@@ -56,15 +56,32 @@ export default function Home() {
               </div>
               <div id="analyze">
                 <AnalyzerForm />
+                <div className="mt-4 rounded-lg border border-[var(--line)] bg-black/20 p-4">
+                  <h2 className="text-sm font-semibold">How To Use MeteorScope</h2>
+                  <ol className="mt-3 grid gap-2 text-sm text-[var(--muted)]">
+                    <li>1. Paste a wallet, position, pool, or transaction.</li>
+                    <li>2. MeteorScope retrieves live Meteora and Solana data.</li>
+                    <li>3. Review the deterministic report and evidence.</li>
+                  </ol>
+                </div>
+                <div className="mt-4 grid gap-2">
+                  <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">Verified examples</p>
+                  {examples.map((item) => (
+                    <Link key={item.value} href={hrefFor(item.kind, item.value)} className="focus-ring rounded-md border border-[var(--line)] bg-black/20 px-3 py-2 text-sm hover:border-[var(--accent)]">
+                      Try verified {item.kind === "failed_transaction" ? "failed transaction" : item.kind}
+                    </Link>
+                  ))}
+                  <p className="text-xs text-[var(--muted)]">Verified on {manifest.verificationDate}. Live blockchain state may have changed.</p>
+                </div>
               </div>
             </div>
           </Panel>
-          <Panel title="Activity (24h)">
+          <Panel title="System Readiness">
             <div className="grid grid-cols-2 gap-4">
-              <div><p className="text-xs text-[var(--muted)]">Requests</p><p className="mt-1 text-2xl font-semibold">Beta</p></div>
-              <div><p className="text-xs text-[var(--muted)]">Rate limit</p><p className="mt-1 text-2xl font-semibold">Upstash</p></div>
-              <div><p className="text-xs text-[var(--muted)]">RPC</p><p className="mt-1 text-2xl font-semibold">2x</p></div>
-              <div><p className="text-xs text-[var(--muted)]">Mode</p><p className="mt-1 text-2xl font-semibold">Safe</p></div>
+              <div><p className="text-xs text-[var(--muted)]">Network</p><p className="mt-1 text-xl font-semibold">mainnet-beta</p></div>
+              <div><p className="text-xs text-[var(--muted)]">RPC</p><p className="mt-1 text-xl font-semibold">primary + fallback</p></div>
+              <div><p className="text-xs text-[var(--muted)]">Rate limiting</p><p className="mt-1 text-xl font-semibold">distributed</p></div>
+              <div><p className="text-xs text-[var(--muted)]">Mode</p><p className="mt-1 text-xl font-semibold">read-only</p></div>
             </div>
             <div className="mt-5 flex h-20 items-end gap-1 border-b border-[var(--line)] pb-2">
               {bars.map((height, index) => <span key={index} className="bar w-full rounded-t-sm" style={{ height: `${height}%` }} />)}
@@ -73,7 +90,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="grid gap-4 px-4 py-2 lg:grid-cols-2 lg:px-7">
+      <section className="grid gap-4 px-3 py-2 sm:px-4 lg:grid-cols-2 lg:px-7">
         <Panel title="Position Inspection">
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
@@ -113,7 +130,7 @@ export default function Home() {
         </Panel>
       </section>
 
-      <section className="grid gap-4 px-4 py-4 lg:grid-cols-[1fr_330px] lg:px-7">
+      <section className="grid gap-4 px-3 py-4 sm:px-4 lg:grid-cols-[minmax(0,1fr)_330px] lg:px-7">
         <Panel title="Failed Transaction Diagnostics">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
@@ -142,7 +159,7 @@ export default function Home() {
         </Panel>
       </section>
 
-      <section id="examples" className="px-4 py-4 lg:px-7">
+      <section id="examples" className="px-3 py-4 sm:px-4 lg:px-7">
         <Panel title="Try Verified Public Examples">
           <p className="mb-4 text-sm text-[var(--muted)]">
             Verified on {manifest.verificationDate}. These open real analysis routes; live blockchain state may have changed since verification.
@@ -158,7 +175,7 @@ export default function Home() {
         </Panel>
       </section>
 
-      <section className="grid gap-4 px-4 py-4 md:grid-cols-2 lg:grid-cols-5 lg:px-7">
+      <section className="grid gap-4 px-3 py-4 sm:px-4 md:grid-cols-2 lg:grid-cols-5 lg:px-7">
         <Panel title="LP Mode">
           <p className="text-sm text-[var(--muted)]">Wallet, position and pool reports use Solana RPC plus the official Meteora DLMM SDK. Amounts are raw integer values unless decimals are verified.</p>
         </Panel>
@@ -175,7 +192,7 @@ export default function Home() {
           <p className="text-sm text-[var(--muted)]">Unsupported data is labeled unavailable, not silently replaced with fixtures.</p>
         </Panel>
       </section>
-      <section className="px-4 py-4 text-sm text-[var(--muted)] lg:px-7">
+      <section className="px-3 py-4 text-sm text-[var(--muted)] sm:px-4 lg:px-7">
         <Link className="underline" href="/methodology">Read the methodology</Link>
       </section>
     </main>

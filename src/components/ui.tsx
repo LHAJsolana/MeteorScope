@@ -1,18 +1,9 @@
 import Link from "next/link";
+import { SidebarNav } from "@/components/sidebar-nav";
 import { truncateAddress } from "@/lib/solana/validation";
 import type { BinLiquidityPoint, DiagnosticFinding, PositionAnalysis, PoolAnalysis, TransactionAnalysis, WalletAnalysis } from "@/lib/types";
 
 export function Shell({ children }: { children: React.ReactNode }) {
-  const nav = [
-    ["Overview", "/"],
-    ["Wallet Analysis", "/#analyze"],
-    ["Position Inspection", "/#examples"],
-    ["Pool Explorer", "/#examples"],
-    ["Failed Tx Diagnostics", "/#examples"],
-    ["Methodology Guide", "/methodology"],
-    ["Status", "/api/readiness"],
-    ["About", "/about"]
-  ];
   return (
     <div className="app-shell">
       <header className="sticky top-0 z-20 border-b border-[var(--line)] bg-[#090d15]/90 backdrop-blur">
@@ -35,31 +26,17 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <Link href="/limitations">Limits</Link>
           </div>
         </nav>
+        <nav aria-label="Tool navigation" className="flex max-w-full gap-2 overflow-x-auto border-t border-[var(--line)] px-3 py-2 text-sm text-slate-300 md:hidden">
+          <Link className="focus-ring shrink-0 rounded-md px-2 py-1" href="/wallet">Wallet</Link>
+          <Link className="focus-ring shrink-0 rounded-md px-2 py-1" href="/position">Position</Link>
+          <Link className="focus-ring shrink-0 rounded-md px-2 py-1" href="/pool">Pool</Link>
+          <Link className="focus-ring shrink-0 rounded-md px-2 py-1" href="/tx">Transaction</Link>
+          <Link className="focus-ring shrink-0 rounded-md px-2 py-1" href="/status">Status</Link>
+        </nav>
       </header>
       <div className="mx-auto grid max-w-7xl grid-cols-1 md:grid-cols-[210px_minmax(0,1fr)]">
         <aside className="hidden min-h-[calc(100vh-57px)] border-r border-[var(--line)] bg-[#090d15]/60 px-3 py-5 md:block">
-          <div className="space-y-6">
-            <div>
-              <p className="px-3 text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">Analysis</p>
-              <div className="mt-2 grid gap-1">
-                {nav.slice(0, 5).map(([label, href]) => (
-                  <Link key={label} href={href} className="rounded-md px-3 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white">
-                    {label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-            <div>
-              <p className="px-3 text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">Reference</p>
-              <div className="mt-2 grid gap-1">
-                {nav.slice(5).map(([label, href]) => (
-                  <Link key={label} href={href} className="rounded-md px-3 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white">
-                    {label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
+          <SidebarNav />
         </aside>
         <div className="min-w-0">
           {children}
@@ -84,7 +61,7 @@ export function Badge({ children, tone = "neutral" }: { children: React.ReactNod
 
 export function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="soft-panel rounded-lg p-4">
+    <section className="soft-panel min-w-0 rounded-lg p-3 sm:p-4">
       <h2 className="mb-4 text-sm font-semibold text-slate-100">{title}</h2>
       {children}
     </section>
@@ -316,7 +293,12 @@ export function TxReport({ analysis }: { analysis: TransactionAnalysis }) {
 export function ErrorState({ title, message }: { title: string; message: string }) {
   return (
     <Panel title={title}>
-      <p className="text-[var(--muted)]">{message}</p>
+      <div role="alert" className="rounded-md border border-rose-400/40 bg-rose-950/20 p-4">
+        <p className="font-semibold text-rose-200">{title}</p>
+        <p className="mt-2 text-sm text-rose-100">{message}</p>
+        <p className="mt-2 text-xs text-[var(--muted)]">If the input is correct, retrying may help when RPC or Meteora data is temporarily unavailable.</p>
+        <Link href="/status" className="mt-3 inline-block text-sm text-slate-200 underline">Check system status</Link>
+      </div>
     </Panel>
   );
 }
